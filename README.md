@@ -1,5 +1,8 @@
 # Furlpay Python SDK
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Zero dependencies](https://img.shields.io/badge/Zero%20dependencies-4C1?style=flat-square)
+
 ```bash
 pip install furlpay
 ```
