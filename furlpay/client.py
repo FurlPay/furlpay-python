@@ -45,9 +45,14 @@ class Furlpay:
                 text = resp.read().decode()
                 return json.loads(text) if text else {}
         except urllib.error.HTTPError as e:
-            text = e.read().decode()
-            payload = json.loads(text) if text else {}
-            raise FurlpayError(payload.get("error", e.reason), e.code, payload)
+            with e:
+                text = e.read().decode(errors="replace")
+            try:
+                payload = json.loads(text) if text else {}
+            except json.JSONDecodeError:
+                payload = text
+            message = payload.get("error", e.reason) if isinstance(payload, dict) else e.reason
+            raise FurlpayError(message, e.code, payload) from e
 
     # --- Wallets ---
     def wallets_retrieve(self) -> Dict[str, Any]:
