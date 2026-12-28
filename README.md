@@ -25,3 +25,36 @@ event = construct_event(
 ```
 
 Uses only the Python standard library — no runtime dependencies.
+
+## Async usage
+
+`AsyncFurlpay` provides the same API methods and errors as `Furlpay`. Await
+each call in an async application. For example, in a FastAPI app:
+
+```python
+import os
+
+from fastapi import FastAPI
+from furlpay import AsyncFurlpay
+
+app = FastAPI()
+client = AsyncFurlpay(api_key=os.environ["FURLPAY_API_KEY"])
+
+
+@app.get("/wallets")
+async def get_wallets():
+    return await client.wallets_retrieve()
+```
+
+Use this pattern inside your application's authenticated routes. The async
+client runs HTTP requests in the event loop's thread pool and adds no SDK
+dependencies. Canceling an await does not stop a request that has already
+started.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests use a local HTTP server and require no API keys.
